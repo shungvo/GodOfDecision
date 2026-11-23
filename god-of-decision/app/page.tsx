@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { DailyCard } from "@/components/home/daily-card";
+import { HomeHub } from "@/components/home/home-hub";
 import { Screen } from "@/components/layout/screen";
 import { LumiSays } from "@/components/mascot/lumi-says";
 import { SheetMascot, moodFor } from "@/components/mascot/sheet-mascot";
@@ -30,8 +31,9 @@ const SHEET_DELAY_MS = 700;
 /**
  * Home.
  *
- * One card, once a day. Everything else the app can do lives a tab
- * away, so this screen does not repeat it.
+ * One card, once a day — and under it the two doors to the rest of
+ * the app. Home is the hub: there is no tab bar, and Lumi, who stands
+ * in for it on every other screen, stays out of the way here.
  *
  * The meaning is a sheet rather than text under the card, because the
  * card is nearly the size of the screen and there is no room left
@@ -120,7 +122,7 @@ export default function HomePage() {
     }
 
     return (
-        <Screen className="flex flex-col">
+        <Screen className="flex flex-col pb-[calc(env(safe-area-inset-bottom)+16px)]">
             <DailyCard
                 card={card}
                 revealed={revealed}
@@ -128,6 +130,8 @@ export default function HomePage() {
                 onReveal={handleReveal}
                 onOpenMeaning={() => setSheetOpen(true)}
             />
+
+            <HomeHub />
 
             {/* ==============================================
           MEANING

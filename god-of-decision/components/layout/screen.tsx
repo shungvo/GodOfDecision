@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { AppHeader } from "@/components/layout/app-header";
-import { LumiPeek } from "@/components/mascot/lumi-peek";
+import { LumiVoice } from "@/components/mascot/lumi-voice";
 import type { LumiMoment } from "@/lib/lumi-lines";
 import { cn } from "@/lib/utils";
 
@@ -14,8 +14,8 @@ interface ScreenProps {
     className?: string;
 
     /**
-     * Lumi visits the screen from the right of the title, saying a
-     * line for this moment. See components/mascot/lumi-peek.tsx.
+     * The moment Lumi talks about on this screen. Lumi says it from
+     * the corner, where it floats as the navigator.
      */
     lumi?: LumiMoment;
 }
@@ -23,8 +23,8 @@ interface ScreenProps {
 /**
  * Page shell.
  *
- * Reserves room for the floating bottom navigation
- * and the safe area.
+ * Reserves room at the bottom for Lumi, who floats in the corner as
+ * the navigator, so the last of a page can scroll clear of it.
  */
 export function Screen({
     children,
@@ -50,7 +50,7 @@ export function Screen({
                  * It supplies the space that `pt-14` used to.
                  */
                 "px-5",
-                "pb-[calc(env(safe-area-inset-bottom)+104px)]",
+                "pb-[calc(env(safe-area-inset-bottom)+96px)]",
                 className,
             )}
         >
@@ -72,9 +72,10 @@ export function Screen({
                         )}
                     </div>
 
-                    {lumi && <LumiPeek moment={lumi} className="mt-0.5" />}
                 </header>
             )}
+
+            {lumi && <LumiVoice moment={lumi} />}
 
             {children}
         </main>

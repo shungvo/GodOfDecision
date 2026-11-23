@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { GREETING_HEIGHT, HomeGreeting } from "@/components/home/home-greeting";
+import { HUB_GAP, HUB_HEIGHT } from "@/components/home/home-hub";
 import { LumiBubble } from "@/components/home/lumi-bubble";
 import { RevealBurst } from "@/components/home/reveal-burst";
 import { Lumi } from "@/components/mascot/lumi";
@@ -37,9 +38,10 @@ const HINT_HEIGHT = 44;
  * Everything above and below the card that it cannot have.
  *
  * app bar (56) + its margin (24) + air above the hint (16)
- * + the hint slot + the space Screen keeps for the tab bar (64)
+ * + the hint slot + the pillar row under it + Home's bottom margin (16)
  */
-const CHROME = 56 + 24 + GREETING_HEIGHT + 16 + HINT_HEIGHT + 64;
+const CHROME =
+    56 + 24 + GREETING_HEIGHT + 16 + HINT_HEIGHT + HUB_GAP + HUB_HEIGHT + 16;
 
 /** When, into the 900ms flip, the stars burst: as the face comes round. */
 const BURST_AT_MS = 380;

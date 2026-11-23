@@ -1,5 +1,6 @@
 /**
- * The tab bar's own icon set.
+ * The navigation's own icon set: Lumi's menu, Home's doors and the
+ * profile button in the app bar.
  *
  * Drawn for this app rather than taken from lucide: each one carries a
  * small magical accent (a star, a sparkle) so the row reads as part of
@@ -10,7 +11,7 @@
  * - active: duotone — a violet body and a gold accent — so the chosen
  *   tab looks *lit up* rather than merely darker.
  *
- * The bar stacks both and cross fades opacity, so nothing here animates.
+ * Nothing here animates; callers pick the look they need.
  */
 
 export interface TabIconProps {

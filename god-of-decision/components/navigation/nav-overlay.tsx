@@ -49,8 +49,8 @@ export function NavOverlay() {
             /*
              * Starts below the app bar, which is the same on every
              * screen — covering it too would make the brand blink on
-             * every tab change. Under the tab bar's z-50, so the tabs
-             * stay live and tappable.
+             * every tab change. Under Lumi's z-50, so the menu
+             * stays live and tappable.
              */
             className="
         canvas
@@ -71,8 +71,8 @@ export function NavOverlay() {
                  * Swallows taps while a navigation is in flight. The
                  * outgoing screen is still mounted underneath, and
                  * letting it take a second tap means acting on a
-                 * screen the user has already left. The tab bar sits
-                 * above this, so switching tabs again still works.
+                 * screen the user has already left. Lumi sits
+                 * above this, so picking somewhere else still works.
                  */
                 pointerEvents: shown ? "auto" : "none",
                 // Only on the way in, so it disappears immediately.

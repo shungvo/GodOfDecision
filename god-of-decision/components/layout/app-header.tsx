@@ -1,14 +1,15 @@
 "use client";
 
-import { Compass, Zap } from "lucide-react";
+import { ChevronLeft, Compass, Zap } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { OracleMark } from "@/components/brand/oracle-mark";
 import { ProfileIcon } from "@/components/navigation/tab-icons";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
+import { useNavStore } from "@/stores/nav.store";
 
 /** How far the page must scroll before the bar earns its backdrop. */
 const LIFT_AT = 6;
@@ -58,7 +59,10 @@ export function AppHeader() {
 
     const quota = useAuthStore((state) => state.quota);
     const user = useAuthStore((state) => state.user);
-    const onProfile = usePathname().startsWith("/profile");
+    const pathname = usePathname();
+    const onProfile = pathname.startsWith("/profile");
+    const router = useRouter();
+    const back = useNavStore((state) => state.back);
     const loadAuth = useAuthStore((state) => state.load);
 
     /*
@@ -123,6 +127,29 @@ export function AppHeader() {
                 {/* ==========================================
             BRAND
         =========================================== */}
+
+                {/* ------------------------------------
+                    BACK
+
+                    With no tab bar, every screen but Home
+                    needs a way out of itself. Steps back
+                    through the in-app trail, or goes Home
+                    when the app was opened on this screen.
+                ------------------------------------- */}
+                {pathname !== "/" && (
+                    <button
+                        type="button"
+                        aria-label="Quay lại"
+                        onClick={() => back(router)}
+                        className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass text-white transition active:scale-90"
+                    >
+                        <ChevronLeft
+                            className="h-5 w-5"
+                            strokeWidth={2.4}
+                            aria-hidden="true"
+                        />
+                    </button>
+                )}
 
                 <Link
                     href="/"

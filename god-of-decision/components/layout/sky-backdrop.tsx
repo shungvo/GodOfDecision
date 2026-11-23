@@ -24,7 +24,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
  * shifts the layers by different amounts for a gentle parallax.
  *
  * Positioned `fixed` with z-index 0 and rendered first in <body>, so
- * every later positioned element (Screen's <main>, the tab bar) paints
+ * every later positioned element (Screen's <main>, Lumi's menu) paints
  * above it while it still paints above the body gradient. A negative
  * z-index would land under the opaque body background.
  *

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SkyBackdrop } from "@/components/layout/sky-backdrop";
 import { TapSparkles } from "@/components/layout/tap-sparkles";
-import { BottomTabBar } from "@/components/navigation/bottom-tab-bar";
+import { LumiNav } from "@/components/navigation/lumi-nav";
 import { NavOverlay } from "@/components/navigation/nav-overlay";
 import { AppGate } from "@/components/onboarding/app-gate";
 import { CANVAS_TOP } from "@/lib/theme";
@@ -116,7 +116,7 @@ export default function RootLayout({
                 <TapSparkles />
                 {children}
                 <NavOverlay />
-                <BottomTabBar />
+                <LumiNav />
                 <AppGate />
             </body>
         </html>

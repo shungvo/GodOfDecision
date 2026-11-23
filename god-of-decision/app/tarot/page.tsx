@@ -21,7 +21,7 @@ import {
 } from "@/components/tarot/spread-icons";
 import { StoryShareButton } from "@/components/share/story-share-button";
 import { DrawnCardsStrip } from "@/components/tarot/drawn-cards-strip";
-import { LumiPeek } from "@/components/mascot/lumi-peek";
+import { LumiVoice } from "@/components/mascot/lumi-voice";
 import { LumiSays } from "@/components/mascot/lumi-says";
 import { SheetMascot } from "@/components/mascot/sheet-mascot";
 import { TarotDeck } from "@/components/tarot/tarot-deck";
@@ -158,9 +158,8 @@ export default function TarotPage() {
       =============================================== */}
 
             <div className="relative mb-5 flex justify-center">
-                {/* Lumi keeps the table company from the right. */}
-                <LumiPeek
-                    className="absolute right-0 top-0.5"
+                {/* Lumi talks the table through from the corner. */}
+                <LumiVoice
                     lang={lang}
                     moment={
                         isDrawing || cards.length === 0
